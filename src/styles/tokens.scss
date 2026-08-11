@@ -1,0 +1,51 @@
+// ─── Design-Tokens ────────────────────────────────────────
+// Palette: Editorial – warm-neutral mit Terracotta-Akzent
+
+:root {
+  // Farben
+  --c-bg:        #FAFAF7;   // fast Weiß, leicht warm
+  --c-bg-alt:    #F1EEE4;   // Sektionswechsel
+  --c-ink:       #14140F;   // fast Schwarz, tief Braunschwarz
+  --c-muted:     #3A362D;   // Fließtext
+  --c-mid:       #7A7563;   // Beschriftungen
+  --c-line:      #C9C5B4;   // Trennlinien
+  --c-accent:    #B8471F;   // Terracotta – sparsam einsetzen
+  --c-accent-lt: #E88F5C;   // hellerer Akzent für Interaktion
+  --c-pencil:    #4A5568;   // dunkles Grau-Blau für Handschrift
+
+  // Typografie
+  --f-body:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-hand:      'Caveat', cursive;
+
+  // Größen
+  --fs-eyebrow:  11px;
+  --fs-body:     16px;
+  --fs-lede:     18px;
+  --fs-h3:       22px;
+  --fs-h2:       36px;
+  --fs-h1:       62px;
+  --fs-mega:     120px;
+
+  // Abstände (auf 8px-Raster)
+  --sp-1:        0.5rem;
+  --sp-2:        1rem;
+  --sp-3:        1.5rem;
+  --sp-4:        2rem;
+  --sp-6:        3rem;
+  --sp-8:        4rem;
+  --sp-12:       6rem;
+  --sp-16:       8rem;
+
+  // Container
+  --container:   1200px;
+  --gutter:      2.5rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-h1:     40px;
+    --fs-h2:     28px;
+    --fs-mega:   80px;
+    --gutter:    1.5rem;
+  }
+}

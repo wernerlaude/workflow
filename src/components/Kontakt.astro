@@ -1,0 +1,420 @@
+---
+// Endpoint deines Rails-Form-Handlers (per .env überschreibbar)
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://api.webdesign-webpages.de/kontakt';
+---
+
+<section class="section kontakt" id="kontakt">
+  <div class="container">
+    <div class="kontakt__grid">
+      <div class="kontakt__lead">
+        <div class="eyebrow">Direkter Kontakt</div>
+        <h2 class="kontakt__title">
+          Zehn Minuten reichen,<br>
+          um zu sehen, <span>ob's passt.</span>
+        </h2>
+        <p class="kontakt__lede">
+          Kein Verkaufsgespräch, kein Schema-F. Sie erzählen mir, was
+          in Ihrem Betrieb hakt — ich sage Ihnen ehrlich, ob und wo
+          Software helfen kann. Auch, wenn die Antwort mal "nein" ist.
+        </p>
+
+        <div class="kontakt__direkt">
+          <div class="kontakt__direkt-block">
+            <div class="kontakt__direkt-label">Telefon</div>
+            <a href="tel:+491781353439" class="kontakt__direkt-value">
+              0178 · 135 3439
+            </a>
+          </div>
+          <div class="kontakt__direkt-block">
+            <div class="kontakt__direkt-label">E-Mail</div>
+            <a href="mailto:mail@laude.dev" class="kontakt__direkt-value">
+              mail@laude.dev
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kontakt__box">
+        <form
+            class="kontakt__form"
+            method="POST"
+            action={endpoint}
+            data-form
+        >
+          <div class="kontakt__form-head">
+            <div class="eyebrow">Rückruf</div>
+            <p>Ich melde mich innerhalb eines Werktags bei Ihnen.</p>
+          </div>
+
+          <div class="kontakt__field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+
+          <div class="kontakt__field">
+            <label for="firma">Firma</label>
+            <input type="text" id="firma" name="firma" autocomplete="organization" />
+          </div>
+
+          <div class="kontakt__row">
+            <div class="kontakt__field">
+              <label for="email">E-Mail</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+            <div class="kontakt__field">
+              <label for="telefon">Telefon</label>
+              <input type="tel" id="telefon" name="telefon" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="kontakt__field">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="4" required></textarea>
+          </div>
+
+          <!-- Honeypot gegen Bots -->
+          <div class="kontakt__hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <input type="hidden" name="quelle" value="workflow-digital.com" />
+
+          <button type="submit" class="kontakt__submit" data-submit>
+            <span class="kontakt__submit-arrow">→</span>
+            <span data-submit-label>Rückruf anfragen</span>
+          </button>
+
+          <p class="kontakt__status" data-status></p>
+        </form>
+
+        <div class="kontakt__success" data-success hidden>
+          <div class="kontakt__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <h3 class="kontakt__success-title">Nachricht ist unterwegs.</h3>
+          <p class="kontakt__success-text">
+            Ich melde mich innerhalb eines Werktags telefonisch bei Ihnen.
+            Falls Ihnen noch etwas einfällt — gerne per E-Mail an: <a href="mailto:mail@laude.dev">mail@laude.dev</a>.
+          </p>
+          <p class="kontakt__success-sig">— Werner Laude</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const success = document.querySelector<HTMLElement>('[data-success]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit]');
+  const submitLabel = document.querySelector<HTMLElement>('[data-submit-label]');
+
+  if (form && status && success && submitBtn && submitLabel) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+
+      // Honeypot: gefüllt = Bot
+      if (data.get('website')) return;
+
+      // UI in Sende-Zustand
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Wird gesendet …';
+      status.textContent = '';
+      status.dataset.state = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+
+        if (res.ok) {
+          // Erfolg: Formular verbergen, Success anzeigen
+          form.hidden = true;
+          success.hidden = false;
+          // Sanft in Sicht scrollen (falls unten abgeschnitten)
+          success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          status.textContent = 'Etwas ist schiefgelaufen. Bitte per Mail oder Telefon.';
+          status.dataset.state = 'err';
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Rückruf anfragen';
+        }
+      } catch {
+        status.textContent = 'Verbindung fehlgeschlagen. Bitte per Mail oder Telefon.';
+        status.dataset.state = 'err';
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Rückruf anfragen';
+      }
+    });
+  }
+</script>
+
+<style lang="scss">
+  .kontakt {
+    padding-block: var(--sp-12) var(--sp-16);
+    background: var(--c-ink);
+    color: var(--c-bg);
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+
+      @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    // Eyebrow in dunkler Sektion anpassen
+    :global(.eyebrow) {
+      color: var(--c-bg);
+      border-bottom-color: var(--c-bg);
+    }
+
+    &__title {
+      font-family: var(--f-body), sans-serif;
+      font-size: var(--fs-h2);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--c-bg);
+      margin-bottom: 1.5rem;
+
+      span {
+        color: var(--c-accent-lt);
+        font-weight: 500;
+      }
+    }
+
+    &__lede {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(250, 250, 247, 0.75);
+      max-width: 32rem;
+      margin-bottom: var(--sp-6);
+    }
+
+    &__direkt {
+      display: flex;
+      gap: 3rem;
+      padding-top: var(--sp-4);
+      border-top: 1px solid rgba(250, 250, 247, 0.2);
+
+      @media (max-width: 480px) {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    &__direkt-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(250, 250, 247, 0.55);
+      margin-bottom: 0.4rem;
+    }
+
+    &__direkt-value {
+      font-size: 20px;
+      color: var(--c-bg);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--c-accent-lt);
+      }
+    }
+
+    // Box, die Formular ODER Erfolg beherbergt
+    &__box {
+      background: var(--c-bg);
+      color: var(--c-ink);
+      padding: 2.5rem;
+
+      @media (max-width: 480px) {
+        padding: 1.75rem;
+      }
+    }
+
+    // Formular
+    &__form-head {
+      margin-bottom: var(--sp-4);
+
+      p {
+        font-size: 14px;
+        color: var(--c-muted);
+        margin-top: 0.5rem;
+      }
+    }
+
+    &__field {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--c-mid);
+        margin-bottom: 0.4rem;
+      }
+
+      input,
+      textarea {
+        font-size: 15px;
+        border-bottom: 1px solid var(--c-line);
+        padding: 0.5rem 0;
+        transition: border-color 0.2s ease;
+        color: var(--c-ink);
+        font-family: inherit;
+
+        &:focus {
+          border-bottom-color: var(--c-accent);
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 4rem;
+      }
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+
+      @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    // Honeypot – für Menschen unsichtbar
+    &__hp {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+    }
+
+    &__submit {
+      background: var(--c-ink);
+      color: var(--c-bg);
+      padding: 1rem 1.5rem;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: background 0.15s ease;
+      margin-top: 0.5rem;
+      border: none;
+      font-family: inherit;
+
+      &:hover:not(:disabled) {
+        background: var(--c-accent);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    &__submit-arrow {
+      color: var(--c-accent-lt);
+      transition: color 0.15s ease;
+    }
+
+    &__submit:hover:not(:disabled) &__submit-arrow {
+      color: var(--c-bg);
+    }
+
+    &__status {
+      margin-top: 1rem;
+      font-size: 13px;
+      color: var(--c-muted);
+      min-height: 1rem;
+
+      &[data-state='err'] {
+        color: #B8471F;
+      }
+    }
+
+    // Erfolgs-Anzeige (ersetzt Formular)
+    &__success {
+      padding: var(--sp-4) 0;
+      text-align: left;
+      max-width: 32rem;
+    }
+
+    &__success-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 50%;
+      background: var(--c-accent);
+      color: var(--c-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+
+    &__success-title {
+      font-family: var(--f-body), sans-serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--c-ink);
+      margin-bottom: 1rem;
+    }
+
+    &__success-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--c-muted);
+      margin-bottom: 1.5rem;
+
+      a {
+        color: var(--c-accent);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.15s ease;
+
+        &:hover {
+          border-bottom-color: var(--c-accent);
+        }
+      }
+    }
+
+    &__success-sig {
+      font-family: var(--f-hand), cursive;
+      font-size: 26px;
+      color: var(--c-pencil);
+      transform: rotate(-2deg);
+      display: inline-block;
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+  }
+</style>

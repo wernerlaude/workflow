@@ -1,0 +1,172 @@
+---
+---
+
+<section class="hero">
+    <div class="container">
+        <div class="hero__grid">
+            <div class="hero__lead">
+                <div class="eyebrow">Für Landhandelsbetriebe</div>
+                <h1 class="hero__h1">
+                    Software, die zu<br>
+                    Ihrem Betrieb passt.<br>
+                    <span>Nicht umgekehrt.</span>
+                </h1>
+                <p class="hero__lede">
+                    Individuelle Web-Anwendungen für Ihren Agrarbetrieb. Aus dem Alltag heraus entwickelt, im Alltag im Einsatz.
+                </p>
+            </div>
+
+            <aside class="hero__data">
+                <div class="hero__data-inner">
+                    <div class="hero__data-label">Im Einsatz</div>
+                    <div class="hero__data-value">
+                        9
+                        <div class="hero__note" aria-hidden="true">
+                            <span class="hero__note-main">gewachsen seit</span>
+                            <span class="hero__note-sub">Anfang '25</span>
+                        </div>
+                    </div>
+                    <div class="hero__data-sub">
+                        Anwendungen, täglich produktiv
+                        bei einem Agrarbetrieb in Mittelfranken.
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+  .hero {
+    padding-block: var(--sp-12) var(--sp-8);
+
+    @media (max-width: 768px) {
+      padding-block: var(--sp-8) var(--sp-6);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 4rem;
+      align-items: end;
+
+      @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+    }
+
+    &__h1 {
+      font-family: var(--f-body),sans-serif;
+      font-size: var(--fs-h1);
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: var(--c-ink);
+
+      span {
+        font-weight: 500;
+        color: var(--c-accent);
+      }
+    }
+
+    &__lede {
+      font-size: var(--fs-lede);
+      line-height: 1.5;
+      color: var(--c-muted);
+      max-width: 32rem;
+    }
+
+    &__data {
+      border-top: 1px solid var(--c-ink);
+      padding-top: 1rem;
+      position: relative;
+    }
+
+    &__data-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    &__data-value {
+      font-size: var(--fs-mega);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--c-ink);
+      letter-spacing: -0.04em;
+      position: relative;
+      display: inline-block;
+    }
+
+    &__data-sub {
+      font-size: 13px;
+      color: var(--c-muted);
+      margin-top: 0.75rem;
+      line-height: 1.5;
+      max-width: 20rem;
+    }
+
+    // ─── Handschriftlicher Vermerk ───────────────────────
+
+    &__note {
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%) rotate(-4deg);
+      margin-left: 24px;
+      font-family: var(--f-hand) cursive;
+      font-size: 36px;
+      font-weight: 500;
+      color: #1F2733;
+      line-height: 1.15;
+      pointer-events: none;
+      opacity: 1;
+      letter-spacing: 0.02em;
+
+
+      @media (max-width: 900px) {
+        left: auto;
+        top: auto;
+        right: -100px;
+        font-size: 28px;
+        transform: rotate(-4deg);
+
+        &::before {
+          left: -22px;
+          top: 24px;
+          transform: rotate(45deg);
+        }
+      }
+
+      @media (max-width: 480px) {
+        font-size: 22px;
+      }
+    }
+
+    &__note-main {
+      display: block;
+      white-space: nowrap;
+      font-family: var(--f-hand), cursive;   // NEU – explizit
+    }
+
+    &__note-sub {
+      display: block;
+      font-size: 32px;
+      opacity: 0.85;
+      margin-top: 8px;
+      transform: rotate(2deg);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      font-family: var(--f-hand), cursive;
+
+      @media (max-width: 900px) {
+        font-size: 24px;
+      }
+    }
+  }
+</style>

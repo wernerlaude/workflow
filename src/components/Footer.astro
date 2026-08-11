@@ -1,0 +1,54 @@
+---
+---
+
+<footer class="foot">
+  <div class="container foot__inner">
+    <div class="foot__brand">
+      <strong>workflow.digital</strong> · Werner Laude
+    </div>
+    <nav class="foot__nav">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="https://www.workflow-digital.com" rel="noopener">
+        workflow-digital.com →
+      </a>
+    </nav>
+  </div>
+</footer>
+
+<style lang="scss">
+  .foot {
+    padding: 2rem 0;
+    border-top: 1px solid var(--c-line);
+    background: var(--c-bg);
+    font-size: 12px;
+    color: var(--c-mid);
+
+    &__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    &__brand strong {
+      color: var(--c-ink);
+      font-weight: 500;
+    }
+
+    &__nav {
+      display: flex;
+      gap: 1.5rem;
+
+      a {
+        color: var(--c-mid);
+        transition: color 0.15s ease;
+
+        &:hover {
+          color: var(--c-ink);
+        }
+      }
+    }
+  }
+</style>

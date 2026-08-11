@@ -1,0 +1,122 @@
+---
+const probleme = [
+  {
+    kurz: "Excel-Listen",
+    text: "Mancher Disponent verliert pro Tag eine Stunde mit Telefonzetteln und Excel-Listen."
+  },
+  {
+    kurz: "Fax und händisch",
+    text: "Manche Bestellungen werden noch per Fax angenommen und händisch ins System übertragen."
+  },
+  {
+    kurz: "Kein Überblick",
+    text: "Und viele Geschäftsleitungen wissen abends nicht genau, was heute eigentlich rausgefahren ist."
+  }
+];
+---
+
+<section class="section section--alt schmerz">
+  <div class="container">
+    <div class="schmerz__head">
+      <div class="eyebrow">Kennen Sie das?</div>
+      <h2 class="schmerz__title">
+        Drei Situationen, die in vielen<br>
+        Betrieben Zeit und Nerven kosten.
+      </h2>
+    </div>
+
+    <ol class="schmerz__list">
+      {probleme.map((p, i) => (
+        <li class="schmerz__item">
+          <div class="schmerz__num">0{i + 1}</div>
+          <div class="schmerz__body">
+            <div class="schmerz__kurz">{p.kurz}</div>
+            <p class="schmerz__text">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="schmerz__brige">
+      Wenn Sie das aus Ihrem Betrieb kennen, sind Sie nicht allein
+      — <span>aber die Probleme lassen sich lösen.</span>
+    </p>
+  </div>
+</section>
+
+<style lang="scss">
+  .schmerz {
+    &__head {
+      max-width: 40rem;
+      margin-bottom: var(--sp-8);
+    }
+
+    &__title {
+      font-family: var(--f-body);
+      font-size: var(--fs-h2);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--c-ink);
+    }
+
+    &__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-bottom: var(--sp-8);
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    &__item {
+      border-top: 1px solid var(--c-ink);
+      padding-top: 1.25rem;
+    }
+
+    &__num {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--c-accent);
+      margin-bottom: 1rem;
+    }
+
+    &__kurz {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--c-ink);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.005em;
+    }
+
+    &__text {
+      font-size: 15px;
+      color: var(--c-muted);
+      line-height: 1.55;
+    }
+
+    &__brige {
+      font-family: var(--f-body);
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--c-ink);
+      max-width: 44rem;
+      padding-top: var(--sp-6);
+      border-top: 1px solid var(--c-line);
+
+      span {
+        color: var(--c-accent);
+        font-weight: 500;
+      }
+
+      @media (max-width: 768px) {
+        font-size: 18px;
+      }
+    }
+  }
+</style>

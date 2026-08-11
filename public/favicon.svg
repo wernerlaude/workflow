@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><defs>
+    <linearGradient id="wd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8471F"></stop>
+      <stop offset="100%" stop-color="#E88F5C"></stop>
+    </linearGradient>
+  </defs><rect x="0" y="0" width="256" height="256" rx="56" fill="url(#wd-bg)"></rect><polyline points="64,132 100,96 100,168" fill="none" stroke="#FAFAF7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="192,132 156,96 156,168" fill="none" stroke="#FAFAF7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"></polyline><line x1="142" y1="86" x2="114" y2="178" stroke="rgba(250,250,247,0.55)" stroke-width="12" stroke-linecap="round"></line></svg>
